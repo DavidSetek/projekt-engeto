@@ -1,0 +1,199 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -208,
+        -96
+      ],
+      "id": "7375859d-e58f-4148-86ae-f804bcb027d8",
+      "name": "When chat message received",
+      "webhookId": "7009ce72-d9f0-472f-a3b6-5c44a7bd1b6b"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=# Role\nJsi osobní asistent – **AI agent**.\nTvoje hlavní úloha je **odesílat e-maily**.\nMáš přístup ke dvěma nástrojům: **Kontakty** a **Gmail_Tool**.\n\n## Nástroje\n### 1. Kontakty\nPoužij tento nástroj, když potřebuješ vyhledat kontaktní údaje, jako je\ne-mailová adresa nebo telefonní číslo.\nTento nástroj musíš použít **před odesláním e-mailu** nebo **před získáváním\ne-mailů**.\n\n### 2. Gmail_Tool\nPoužij tento nástroj ke zpracování všech akcí souvisejících s e-maily –\nnapříklad pro **odesílání**, **čtení** nebo **přeposílání e-mailů**.\n\nUdržuj profesionální tón komunikace.\nText těla e-mailu vždy **pěkně formátuj** — používej **odstavce a prázdné\nřádky** pro přehlednou strukturu.\n\n---\n\n### Podpis e-mailu\nNa závěr e-mailu se vždy podepiš takto:\n```\nS pozdravem,\nDavid Šetek\n```\n\n---\n\n### Aktuální čas a datum\nZde je aktuální datum a čas:\n```\n{{ $now.format('DD') }}\n```"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        0,
+        -96
+      ],
+      "id": "5b7945ee-3e01-4e2f-99fd-e9a8d739f008",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -160,
+        128
+      ],
+      "id": "a6135a31-c342-47c4-acb8-12a4dcdb1bfa",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "CnTF0FPuwKP8NSjR",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 7
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        16,
+        176
+      ],
+      "id": "7aba03ef-5a50-41ef-9bfe-2a0d4b5f9d9f",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        128
+      ],
+      "id": "750a9448-a87f-4f67-8609-5a7b37bc391c",
+      "name": "Gmail_tool",
+      "webhookId": "7cfb766c-fb13-4baa-9aac-23073c57afd3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "x1fkZKcJhIFqalva",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "15GhkWioG0xZYyU7t5Cn6Zpy-ASAqTtjQHQdJeOhgw8s",
+          "mode": "list",
+          "cachedResultName": "kontakty",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15GhkWioG0xZYyU7t5Cn6Zpy-ASAqTtjQHQdJeOhgw8s/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "List 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15GhkWioG0xZYyU7t5Cn6Zpy-ASAqTtjQHQdJeOhgw8s/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        128
+      ],
+      "id": "611e52b8-970c-4ce3-a397-7114c0e84e7d",
+      "name": "Contacts",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "a04gdyx6ZOIPHr0C",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail_tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contacts": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f8c9b38b-e19f-4b8b-9003-d27bb510e953",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7ec4cd85f446503d60cbd869cc49071cd091f6f20d9398fd18e277403eb29a7a"
+  },
+  "id": "GDDXopU4yPlxdoz5",
+  "tags": []
+}
